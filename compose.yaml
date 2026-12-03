@@ -1,0 +1,40 @@
+name: cinerank
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_USER: cinerank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdemo}
+      POSTGRES_DB: cinerank
+    ports: ["127.0.0.1:${DB_PORT:-55432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinerank -d cinerank"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://cinerank:${POSTGRES_PASSWORD:-localdemo}@db:5432/cinerank
+      REDIS_URL: ${REDIS_URL:-}
+      ARTIFACT_DIR: /app/state/artifacts
+      MLFLOW_TRACKING_URI: file:///app/state/mlruns
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    volumes: [state:/app/state, ./data:/app/data, ./reports:/app/reports]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8100:8100"]
+    command: ["sh", "-ec", "python -m cinerank migrate && exec uvicorn cinerank.api:app --host 0.0.0.0 --port 8100"]
+  web:
+    build: ./web
+    environment: {API_ORIGIN: "http://api:8100"}
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]
+  redis:
+    image: redis:7.4.2-alpine
+    profiles: ["cache"]
+volumes:
+  pgdata:
+  state:

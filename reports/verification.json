@@ -1,0 +1,61 @@
+{
+  "health": {
+    "status": "ok",
+    "database": "ready",
+    "model": "ready",
+    "version": "487bd22b-cbd9-45e8-838e-6fd0828b2f4d"
+  },
+  "existing": {
+    "user_id": 1,
+    "strategy": "hybrid",
+    "results": 10,
+    "seen_overlap": 0
+  },
+  "cold": {
+    "user_id": 769200770,
+    "unseeded": "popularity",
+    "seeded": "genre_onboarding",
+    "first_genre": [
+      "Sci-Fi"
+    ]
+  },
+  "saved": {
+    "id": 302511,
+    "movie_id": 2311,
+    "rating": 4.5,
+    "verified_in_postgres": true,
+    "excluded_after_write": true
+  },
+  "latency": {
+    "requests": 120,
+    "warmups": 8,
+    "users": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "concurrency": 1,
+    "limit": 10,
+    "unit": "ms",
+    "mean": 5.935542333333333,
+    "p50": 5.6550709999999995,
+    "p95": 8.913613349999997,
+    "p99": 11.082614230000003,
+    "max": 12.079603
+  },
+  "setup": {
+    "url": "http://127.0.0.1:8100",
+    "postgres": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "x86_64",
+    "python": "3.12.14",
+    "cpu_quota": "200000 100000",
+    "cache": "disabled",
+    "client": "httpx keep-alive, serial, parsing JSON included"
+  }
+}

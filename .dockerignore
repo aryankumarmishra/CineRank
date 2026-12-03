@@ -1,0 +1,8 @@
+.git
+data
+state
+mlruns
+.venv
+web
+**/__pycache__
+.pytest_cache
